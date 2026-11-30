@@ -723,13 +723,12 @@ class NevFile:
             ]
 
             lcomment = self.basic_header["BytesInDataPackets"] - tsBytes - 10
-            comments = np.chararray(
+            comments = np.ndarray(
                 (nPackets, lcomment),
-                1,
-                False,
-                rawdata,
-                tsBytes + 8,
-                (self.basic_header["BytesInDataPackets"], 1),
+                dtype="S1",
+                buffer=rawdata,
+                offset=tsBytes + 8,
+                strides=(self.basic_header["BytesInDataPackets"], 1),
             )
 
             # extract only the "true" comments, distinct from ROI packets
